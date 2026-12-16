@@ -1,0 +1,12 @@
+- insert:
+    - id: dsh-openkb
+      name: dsh-openkb
+      config:
+        # OpenKB 知识库根目录
+        kb_root: ~/wsc/knowledge-base
+        # 是否启用向量检索（需要嵌入模型）
+        enable_vector: true
+        # 是否启用全文检索
+        enable_fulltext: true
+        # 每次查询返回的最大结果数
+        max_results: 5

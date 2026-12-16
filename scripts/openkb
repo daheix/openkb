@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# openkb — OpenKB 命令行工具（v1.0）
+# 用法：openkb <init|ingest|query|lint|versions|export|help> [args...]
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="${OPENKB_ROOT:-$HOME/wsc/knowledge-base}"
+KB_LIB="$SCRIPT_DIR/../lib"
+
+export OPENKB_ROOT
+export PGPASSWORD="${PGPASSWORD:-hindsight}"
+export PGHOST="${PGHOST:-127.0.0.1}"
+export PGPORT="${PGPORT:-5432}"
+export PGUSER="${PGUSER:-hindsight}"
+export PGDATABASE="${PGDATABASE:-openkb}"
+export QDRANT_URL="${QDRANT_URL:-http://127.0.0.1:6333}"
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+  init)
+    exec "$SCRIPT_DIR/openkb-init.sh" "$@"
+    ;;
+  ingest)
+    exec "$SCRIPT_DIR/openkb-ingest.sh" "$@"
+    ;;
+  query)
+    exec "$SCRIPT_DIR/openkb-query.sh" "$@"
+    ;;
+  lint)
+    exec "$SCRIPT_DIR/openkb-lint.sh" "$@"
+    ;;
+  versions)
+    exec "$SCRIPT_DIR/openkb-versions.sh" "$@"
+    ;;
+  export)
+    exec "$SCRIPT_DIR/openkb-export.sh" "$@"
+    ;;
+  status)
+    echo "OPENKB_ROOT=$ROOT_DIR"
+    echo "PGDATABASE=$PGDATABASE @ $PGHOST:$PGPORT"
+    echo "QDRANT_URL=$QDRANT_URL"
+    ls -la "$ROOT_DIR" 2>/dev/null || echo "knowledge-base not initialized"
+    ;;
+  help|*)
+    echo "OpenKB CLI v1.0"
+    echo "用法：openkb <命令> [参数...]"
+    echo ""
+    echo "命令："
+    echo "  init       初始化知识库目录与数据库 schema"
+    echo "  ingest     摄入文档/代码/日志到知识库"
+    echo "  query      检索知识库（关键词/向量/图谱）"
+    echo "  lint       审计：断链/索引/前置元数据"
+    echo "  versions   查看页面历史版本"
+    echo "  export     导出知识库为归档包"
+    echo "  status     显示运行时状态"
+    echo "  help       显示此帮助"
+    ;;
+esac

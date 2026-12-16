@@ -1,0 +1,24 @@
+{
+  "name": "dsh-openkb",
+  "version": "1.0.0",
+  "description": "OpenKB — dsh 长期记忆与知识库插件。提供全文检索、向量检索、知识图谱和版本管理。",
+  "main": "lib/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "scripts", "schema", "cordis.patch.yml"],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": ["dsh", "plugin", "knowledge", "memory", "rag", "graph"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daheix/openkb.git"
+  }
+}

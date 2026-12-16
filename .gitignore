@@ -1,0 +1,13 @@
+/data/
+!/examples/demo/
+!.gitkeep
+
+/runtime/
+*.log
+*.sqlite3
+*.sqlite3-*
+
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
