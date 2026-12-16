@@ -60,7 +60,7 @@ insert_raw() {
   local h ftype project title
   h=$(file_hash "$f")
   ftype="${f##*.}"
-  project="ChinaSimStdio"
+  project="${OPENKB_PROJECT:-pcb3d}"
   title=$(basename "$f")
   local sql_file
   sql_file=$(mktemp)

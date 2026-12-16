@@ -44,12 +44,15 @@ CREATE TABLE IF NOT EXISTS kb_embeddings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     source_type TEXT NOT NULL,             -- 'wiki_page' | 'raw_doc' | 'code_symbol'
     source_path TEXT NOT NULL,
+    project TEXT DEFAULT '',               -- 项目隔离：'sci' | 'pcb3d' | ''（全局）
     chunk_index INTEGER DEFAULT 0,
     chunk_text TEXT NOT NULL,
     embedding vector(1024),                -- bge-m3 dim=1024
     model TEXT DEFAULT 'bge-m3-onnx-int8',
     created_at TIMESTAMPTZ DEFAULT now()
 );
+CREATE INDEX IF NOT EXISTS idx_embeddings_project
+    ON kb_embeddings (project);
 CREATE INDEX IF NOT EXISTS idx_embeddings_vector
     ON kb_embeddings USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS idx_embeddings_source

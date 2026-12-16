@@ -25,7 +25,7 @@ done
 
 echo "── ③ 目录结构在位 ──"
 for d in wiki raw index logs; do
-  [ -d ~/wsc/knowledge-base/$d ] && ok "目录 $d 在位" || bad "目录 $d 缺失"
+  [ -d ~/wsc/ChinaSimStdio-pcb3d/knowledge-base/$d ] && ok "目录 $d 在位" || bad "目录 $d 缺失"
 done
 
 echo "── ④ status 输出 ──"

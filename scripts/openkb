@@ -4,10 +4,20 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${OPENKB_ROOT:-$HOME/wsc/knowledge-base}"
+# 多项目自动路由：按当前工作目录选项目知识库（与 dsh-openkb 插件同映射）
+_HOME="$(cd ~ && pwd)"
+case "$PWD" in
+  "$_HOME/wsc/sci"|$_HOME/wsc/sci/*)
+    ROOT_DIR="$_HOME/wsc/sci/knowledge-base"; OPENKB_PROJECT="sci" ;;
+  "$_HOME/wsc/ChinaSimStdio-pcb3d"|$_HOME/wsc/ChinaSimStdio-pcb3d/*|$_HOME/wsc/ChinaSimStdio|$_HOME/wsc/ChinaSimStdio/*)
+    ROOT_DIR="$_HOME/wsc/ChinaSimStdio-pcb3d/knowledge-base"; OPENKB_PROJECT="pcb3d" ;;
+  *)
+    ROOT_DIR="${OPENKB_ROOT:-$_HOME/wsc/ChinaSimStdio-pcb3d/knowledge-base}"; OPENKB_PROJECT="${OPENKB_PROJECT:-pcb3d}" ;;
+esac
 KB_LIB="$SCRIPT_DIR/../lib"
 
 export OPENKB_ROOT
+export OPENKB_PROJECT
 export PGPASSWORD="${PGPASSWORD:-hindsight}"
 export PGHOST="${PGHOST:-127.0.0.1}"
 export PGPORT="${PGPORT:-5432}"
